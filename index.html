@@ -30,25 +30,64 @@
   .tg-btn{ background:var(--green);color:#000;font-weight:700; padding:10px 20px;border-radius:50px;text-decoration:none; font-size:.85rem;transition:transform .2s, box-shadow .2s; display:inline-flex;align-items:center;gap:8px; }
   .tg-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,211,102,.3)}
 
+  /* --- HERO СЕКЦИЯ --- */
   .hero{ position:relative; padding:40px 24px 80px; text-align:center; background: radial-gradient(circle at 50% 0%, rgba(212,175,55,.12), transparent 60%), var(--bg); overflow: hidden; }
   .hero::before{ content:'';position:absolute;inset:0; background:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="none"/><circle cx="1" cy="1" r="1" fill="%2326262c"/></svg>'); opacity:.4;pointer-events:none; }
-  .hero-character { position: relative; width: 100%; max-width: 450px; margin: 0 auto 0 auto; z-index: 10; opacity: 0; animation: syncReveal 1.5s ease-out 0.2s forwards; }
-  .hero-character::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; height: 100%; background: radial-gradient(circle, rgba(212,175,55,0.5) 0%, transparent 60%); filter: blur(60px); z-index: -1; animation: pulseGlow 3s infinite alternate; }
-  .hero-video { width: 100%; height: auto; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8)); transition: transform 0.3s ease; }
-  .hero-video:hover { transform: scale(1.02) translateY(-5px); }
-  @keyframes syncReveal { 0% { opacity: 0; transform: translateY(50px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
-  @keyframes pulseGlow { 0% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } }
+  
+  /* --- СНИМКА НА ЧОВЕКА (С АНИМАЦИЯ) --- */
+  .hero-character { 
+    position: relative; 
+    width: 100%; 
+    max-width: 450px; 
+    margin: 0 auto 20px auto; 
+    z-index: 10; 
+    opacity: 0; 
+    animation: syncReveal 1.5s ease-out 0.2s forwards; 
+  }
+  
+  /* Златист блясък зад човека */
+  .hero-character::before { 
+    content: ''; 
+    position: absolute; 
+    top: 50%; left: 50%; 
+    transform: translate(-50%, -50%); 
+    width: 90%; height: 90%; 
+    background: radial-gradient(circle, rgba(212,175,55,0.4) 0%, transparent 65%); 
+    filter: blur(50px); 
+    z-index: -1; 
+    animation: pulseGlow 3s infinite alternate; 
+  }
+
+  .hero-img { 
+    width: 100%; 
+    height: auto; 
+    display: block; 
+    filter: drop-shadow(0 15px 30px rgba(0,0,0,0.8)); 
+    transition: transform 0.4s ease;
+    /* Анимация за леко "дишане" */
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  .hero-img:hover { transform: scale(1.03); }
+
+  @keyframes syncReveal { 0% { opacity: 0; transform: translateY(40px) scale(0.9); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes pulseGlow { 0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.9); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } }
+  @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+
+  /* --- ЗЛАТНИ ЧАСТИЦИ --- */
   .sparkle { position: absolute; background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px 2px var(--gold); opacity: 0; pointer-events: none; }
   .sparkle:nth-child(1) { top: 20%; left: 10%; width: 4px; height: 4px; animation: floatUp 4s infinite 1s; }
   .sparkle:nth-child(2) { top: 40%; right: 15%; width: 6px; height: 6px; animation: floatUp 5s infinite 2s; }
   .sparkle:nth-child(3) { bottom: 30%; left: 20%; width: 3px; height: 3px; animation: floatUp 3.5s infinite 0s; }
   .sparkle:nth-child(4) { bottom: 50%; right: 10%; width: 5px; height: 5px; animation: floatUp 4.5s infinite 3s; }
   @keyframes floatUp { 0% { opacity: 0; transform: translateY(0) scale(0.5); } 50% { opacity: 1; transform: translateY(-50px) scale(1); } 100% { opacity: 0; transform: translateY(-100px) scale(0.5); } }
-  .hero h1{ position:relative; font-size:clamp(2.5rem,7vw,4.5rem); font-weight:900; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; text-shadow: 0 0 20px rgba(212,175,55,0.4); opacity: 0; animation: fadeUp 1.5s ease-out 0.2s forwards; margin-top: -30px; }
+
+  /* --- ТЕКСТОВЕ --- */
+  .hero h1{ position:relative; font-size:clamp(2.5rem,7vw,4.5rem); font-weight:900; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; text-shadow: 0 0 20px rgba(212,175,55,0.4); opacity: 0; animation: fadeUp 1.5s ease-out 0.4s forwards; margin-top: 10px; }
   @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-  .hero h1 small{ display:block; font-size:clamp(0.8rem,2vw,1.1rem); letter-spacing:6px; color:var(--muted); font-weight:400; margin-top:16px; opacity: 0; animation: fadeUp 1.5s ease-out 0.4s forwards; }
-  .hero p{ position:relative; max-width:680px;margin:0 auto 36px; color:var(--muted);font-size:1.05rem; opacity: 0; animation: fadeUp 1.5s ease-out 0.6s forwards; }
-  .hero .cta{ position:relative; display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center; opacity: 0; animation: fadeUp 1.5s ease-out 0.8s forwards; }
+  .hero h1 small{ display:block; font-size:clamp(0.8rem,2vw,1.1rem); letter-spacing:6px; color:var(--muted); font-weight:400; margin-top:16px; opacity: 0; animation: fadeUp 1.5s ease-out 0.6s forwards; }
+  .hero p{ position:relative; max-width:680px;margin:0 auto 36px; color:var(--muted);font-size:1.05rem; opacity: 0; animation: fadeUp 1.5s ease-out 0.8s forwards; }
+  .hero .cta{ position:relative; display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center; opacity: 0; animation: fadeUp 1.5s ease-out 1s forwards; }
   .btn{ padding:14px 32px;border-radius:50px;text-decoration:none; font-weight:700;font-size:.9rem;letter-spacing:1px; transition:all .25s;border:1px solid transparent;cursor:pointer; display:inline-flex;align-items:center;gap:8px; justify-content:center;}
   .btn-gold{background:var(--gold);color:#000} .btn-gold:hover{background:var(--gold-soft);transform:translateY(-2px)}
   .btn-ghost{border-color:var(--border);color:var(--text);background:transparent} .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
@@ -148,9 +187,8 @@
 <section class="hero">
   <div class="hero-character">
     <div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div><div class="sparkle"></div>
-    <video autoplay loop muted playsinline class="hero-video">
-      <source src="images/animaciya.mp4" type="video/webm">
-    </video>
+    <!-- ТУК Е СНИМКАТА НА ЧОВЕКА -->
+    <img src="images/patron-man.PNG" alt="EL PATRON" class="hero-img">
   </div>
   <h1>EL PATRON<small>КАЧЕСТВО · КОРЕКТНОСТ · ОТНОШЕНИЕ</small></h1>
   <p>Всичко на едно място. Актуални наличности, цени и нови предложения — с дискретност и доверие.</p>
@@ -255,7 +293,7 @@
           <div class="amount-display" id="paypalAmount">0 €</div>
           <p>на следния PayPal имейл:</p>
           <div class="copy-box">
-            <code id="paypalEmail">a.donev1@outlook.com</code>
+            <code id="paypalEmail">ТУК_СЛОЖИ_ТВОЯ_PAYPAL_ИМЕЙЛ</code>
             <button type="button" class="copy-btn" onclick="copyToClipboard('paypalEmail')">Копирай</button>
           </div>
           <small>След като преведете, натиснете "Изпрати заявка" по-долу.</small>
@@ -268,7 +306,7 @@
           <p>на следния адрес:</p>
           <div class="copy-box">
             <!-- ЗАДЪЛЖИТЕЛНО СМЕНИ ТОЗИ АДРЕС С ТВОЯ! -->
-            <code id="walletAddress">TPMj84GYbZ2uxbB1jAM24KerCSEjPh1TMp</code>
+            <code id="walletAddress">ТУК_СЛОЖИ_АДРЕСА_НА_ПОРТФЕЙЛА</code>
             <button type="button" class="copy-btn" onclick="copyToClipboard('walletAddress')">Копирай</button>
           </div>
           <div class="network-warning">Мрежа: TRC20 (само тази мрежа!)</div>
@@ -285,8 +323,6 @@
 
 <script>
 /* ---------- НАСТРОЙКИ НА САЙТА ---------- */
-// ВАЖНО: Тук слагаш само линка към твоя Cloudflare Worker!
-// НЯМА ТОКЕНИ И ЧАТ ИД-ТА ТУК!
 const WORKER_URL = 'https://telegram-proxy.amigo-donev.workers.dev/proxy'; 
 
 async function sendToTelegram(data) {
